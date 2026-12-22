@@ -1,9 +1,9 @@
 import { resolve } from "$app/paths";
-import contactImage from "$lib/assets/contact.jpg"
+import contactImage from "$lib/assets/_95A9993.jpg"
 import workImage from "$lib/assets/work.jpg"
 import volunteeringImage from "$lib/assets/volunteering.jpg"
-import skillsImage from "$lib/assets/skills2.jpg"
-import portfolioImage from "$lib/assets/portfolio.jpg"
+import skillsImage from "$lib/assets/skills.jpg"
+import portfolioImage from "$lib/assets/IMG_7540.jpg"
 
 
 export type Route = {

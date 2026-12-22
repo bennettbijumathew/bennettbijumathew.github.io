@@ -61,14 +61,14 @@
 
 <header class="
     flex items-center justify-between 
-    h-18 w-full 
+    h-20 w-full 
     sticky top-0 left-0 z-20
     bg-taupe-800 text-taupe-200 
-    p-4
-">
+    p-6
+">  
     <a 
         href={resolve("/")}
-        class="font-instrument text-xl"
+        class="font-instrument text-2xl italic"
     >
         Bennett Biju Mathew 
     </a>

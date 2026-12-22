@@ -1,6 +1,10 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Momo+Trust+Sans:wght@200..800&display=swap');
 @import 'tailwindcss';
 
 @theme {
-  --font-instrument: "Instrument Serif", serif; 
+    --font-instrument: "Instrument Serif", serif;   
+    --font-momo: "Momo Trust Sans", sans-serif;
+    --color-background: var(--color-stone-300);
+    --color-foreground: var(--color-neutral-800);
+    --spacing-outer: --spacing(12)
 }

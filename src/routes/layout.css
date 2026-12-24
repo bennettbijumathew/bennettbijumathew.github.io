@@ -4,7 +4,10 @@
 @theme {
     --font-instrument: "Instrument Serif", serif;   
     --font-momo: "Momo Trust Sans", sans-serif;
-    --color-background: var(--color-stone-300);
+    --color-background: #ebe4d8;
+    --color-background-100: #d4cdc1;
     --color-foreground: var(--color-neutral-800);
-    --spacing-outer: --spacing(12)
+    --color-secondary: #b75836;
+    --spacing-outer: --spacing(12);
+    --spacing-header: --spacing(34);
 }

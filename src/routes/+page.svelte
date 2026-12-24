@@ -1,8 +1,7 @@
 <script lang="ts">
     import { Tween } from 'svelte/motion';
     import { cubicOut, linear } from 'svelte/easing';
-
-    let isOpen: boolean = false;
+    import { resolve } from '$app/paths';
 
     // Store the 4 dynamic right-side values: [topRightX, topRightY, bottomRightX, bottomRightY]
     const doorCoords = new Tween([195, 60, 195, 145], {
@@ -57,7 +56,7 @@
         />
 
         <a 
-            href="/contact"
+            href={resolve("/contact")}
             aria-label="Link to contact page"
             onmouseenter={openDoor}
             onmouseleave={closeDoor}

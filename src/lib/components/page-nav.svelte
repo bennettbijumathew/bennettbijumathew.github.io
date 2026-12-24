@@ -4,6 +4,7 @@
     import { resolve } from '$app/paths';
     import { quintOut } from "svelte/easing";
     import { page } from "$app/state";
+    import { navItems } from "$lib/shared/navigation-menu";
 
     // Controls the state of the navigation panel being open / closed.
     let isPanelOpen = $state(false)
@@ -12,66 +13,35 @@
         isPanelOpen = !isPanelOpen
     }
 
-    // List of Menu items
-    type NavMenu = {
-        link: string, 
-        name: string,
-        focusedStyle: string,
-        unfocusedStyle: string
-    }
-
-    const navMenu: Map<string, NavMenu> = new Map([
-        ["home", { 
-            link: resolve('/'), 
-            name: 'Home', 
-            focusedStyle: 'bg-purple-400', 
-            unfocusedStyle: 'border border-purple-500 group-hover:bg-purple-500' 
-        }],
-        ["skills", { 
-            link: resolve('/skills'), 
-            name: 'Skills', 
-            focusedStyle: 'bg-red-400', 
-            unfocusedStyle: 'border border-red-500 group-hover:bg-red-500' 
-        }],
-        ["portfolio", { 
-            link: resolve('/portfolio'), 
-            name: 'Portfolio', 
-            focusedStyle: 'bg-orange-400', 
-            unfocusedStyle: 'border border-orange-500 group-hover:bg-orange-500' 
-        }],
-        ["volunteering", { 
-            link: resolve('/volunteering'), 
-            name: 'Volunteering', 
-            focusedStyle: 'bg-yellow-400', 
-            unfocusedStyle: 'border border-yellow-500 group-hover:bg-yellow-500' 
-        }],
-        ["work", { 
-            link: resolve('/work'), 
-            name: 'Work', 
-            focusedStyle: 'bg-green-400', 
-            unfocusedStyle: 'border border-green-500 group-hover:bg-green-500' 
-        }],
-        ["contact", { 
-            link: resolve('/contact'), 
-            name: 'Contact', 
-            focusedStyle: 'bg-blue-400', 
-            unfocusedStyle: 'border border-blue-500 group-hover:bg-blue-500' 
-        }],
-    ])
+    const homeMenu = [
+        navItems["skills"],
+        navItems["projects"],
+        navItems["about"],
+        navItems["contact"],
+    ]
 </script>
-
 
 <header class="
     fixed 
-    px-outer   
+    px-outer
     w-full h-header
     flex justify-between items-center
 ">
+    <!-- Title / Home Page Link -->
     <a 
         href={resolve("/")}
-        class="font-momo font-bold uppercase"
+        class="
+            font-momo font-bold uppercase
+            flex flex-col items-center
+        "
     >
         Bennett Biju Mathew 
+        
+        <!-- Dot that indicates the current page -->
+        <div class="
+            {"/" == page.url.pathname ? 'bg-secondary': 'bg-transperant'}
+            size-1.5 rounded-full
+        "> </div>
     </a>
 
     <!-- Links are only shown on large devices -->
@@ -80,7 +50,7 @@
         gap-6 
         font-momo uppercase font-bold
     ">
-        {#each navMenu as [key, item]}
+        {#each homeMenu as item}
             <a 
                 href={item.link}
                 onclick={togglePanel}
@@ -88,6 +58,7 @@
             > 
                 {item.name} 
 
+                <!-- Dot that indicates the current page -->
                 <div class="
                     {item.link == page.url.pathname ? 'bg-secondary': 'bg-transperant'}
                     size-1.5 rounded-full
@@ -121,7 +92,8 @@
             h-full right-0 top-0 bottom-0 z-30 p-outer
             font-momo uppercase font-bold
         "
-    >
+    >   
+        <!-- Button that toggles the panel -->
         <button 
             onclick={togglePanel}
             class="
@@ -133,10 +105,12 @@
             <MenuIcon/>
         </button>
         
+        <!-- List of pages that you can navigate to -->
         <div class="
-            flex flex-col flex-end text-end
+            flex flex-col flex-end 
+            text-end
         ">
-            {#each navMenu as [key, item]}
+            {#each Object.entries(navItems) as [key, item]}
                 <a 
                     href={item.link}
                     onclick={togglePanel}

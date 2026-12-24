@@ -1,8 +1,10 @@
 <script lang="ts">
-    import { ArrowRight, CornerDownRight, Menu } from "@lucide/svelte";
-	import { fade, fly, slide } from 'svelte/transition';
-	import { page } from '$app/state';
+    import { MenuIcon } from "@lucide/svelte";
+	import { slide } from 'svelte/transition';
     import { resolve } from '$app/paths';
+    import { quintOut } from "svelte/easing";
+    import { page } from "$app/state";
+    import { navItems } from "$lib/shared/navigation-menu";
 
     // Controls the state of the navigation panel being open / closed.
     let isPanelOpen = $state(false)
@@ -11,127 +13,115 @@
         isPanelOpen = !isPanelOpen
     }
 
-    // List of Menu items
-    type NavMenu = {
-        link: string, 
-        name: string,
-        focusedStyle: string,
-        unfocusedStyle: string
-    }
-
-    const navMenu: NavMenu[] = [
-        { 
-            link: resolve('/'), 
-            name: 'Home', 
-            focusedStyle: 'bg-purple-400', 
-            unfocusedStyle: 'border border-purple-500 group-hover:bg-purple-500' 
-        },
-        { 
-            link: resolve('/skills'), 
-            name: 'Skills', 
-            focusedStyle: 'bg-red-400', 
-            unfocusedStyle: 'border border-red-500 group-hover:bg-red-500' 
-        },
-        { 
-            link: resolve('/portfolio'), 
-            name: 'Portfolio', 
-            focusedStyle: 'bg-orange-400', 
-            unfocusedStyle: 'border border-orange-500 group-hover:bg-orange-500' 
-        },
-        { 
-            link: resolve('/volunteering'), 
-            name: 'Volunteering', 
-            focusedStyle: 'bg-yellow-400', 
-            unfocusedStyle: 'border border-yellow-500 group-hover:bg-yellow-500' 
-        },
-        { 
-            link: resolve('/work'), 
-            name: 'Work', 
-            focusedStyle: 'bg-green-400', 
-            unfocusedStyle: 'border border-green-500 group-hover:bg-green-500' 
-        },
-        { 
-            link: resolve('/contact'), 
-            name: 'Contact', 
-            focusedStyle: 'bg-blue-400', 
-            unfocusedStyle: 'border border-blue-500 group-hover:bg-blue-500' 
-        },
+    const homeMenu = [
+        navItems["skills"],
+        navItems["projects"],
+        navItems["about"],
+        navItems["contact"],
     ]
 </script>
 
 <header class="
-    flex items-center justify-between 
-    h-18 w-full 
-    sticky top-0 left-0 z-20
-    bg-taupe-800 text-taupe-200 
-    p-4
+    fixed 
+    px-outer
+    w-full h-header
+    flex justify-between items-center
 ">
+    <!-- Title / Home Page Link -->
     <a 
         href={resolve("/")}
-        class="font-instrument text-xl"
+        class="
+            font-momo font-bold uppercase
+            flex flex-col items-center
+        "
     >
         Bennett Biju Mathew 
+        
+        <!-- Dot that indicates the current page -->
+        <div class="
+            {"/" == page.url.pathname ? 'bg-secondary': 'bg-transperant'}
+            size-1.5 rounded-full
+        "> </div>
     </a>
-    
-    <button 
-        class="
-            bg-taupe-200 hover:bg-taupe-300 hover:cursor-pointer
-            rounded-full p-2
-            transition-colors
-        " 
-        onclick={togglePanel}
-    > 
-        <Menu class="
-            size-4
-            text-taupe-800 
-        "/>
-    </button>
-</header>
 
-{#if isPanelOpen == true}   
-    <nav 
-        class="
-            flex flex-col gap-2
-            h-fit w-full
-            fixed top-18 z-10
-            bg-taupe-800 text-taupe-200 
-            pt-0 p-4
-        "
-        transition:slide={{ 
-            axis: "y",
-            duration: 500
-        }}
-    >
-        {#each navMenu as item}
+    <!-- Links are only shown on large devices -->
+    <nav class="
+        hidden lg:flex flex-row items-center
+        gap-6 
+        font-momo uppercase font-bold
+    ">
+        {#each homeMenu as item}
             <a 
                 href={item.link}
                 onclick={togglePanel}
-                class="
-                    flex items-center gap-x-2
-                    h-12 sm:h-fit w-35 px-2 -ml-2 rounded-lg
-                    hover:bg-taupe-900 
-                    font-instrument text-lg 
-                    group
-                "
+                class="flex flex-col items-center"
             > 
-                <div class="
-                    size-5 
-                    rounded-full
-                    flex items-center justify-center 
-                    text-taupe-800 {page.url.pathname == item.link ? item.focusedStyle : item.unfocusedStyle }
-                    transition-colors
-                ">
-                    {#if page.url.pathname == item.link}
-                        <CornerDownRight class="size-3"/>
-                    {:else}
-                        <ArrowRight class="size-3"/>
-                    {/if}
-                </div>
-
                 {item.name} 
+
+                <!-- Dot that indicates the current page -->
+                <div class="
+                    {item.link == page.url.pathname ? 'bg-secondary': 'bg-transperant'}
+                    size-1.5 rounded-full
+                "> </div>
             </a>
         {/each}
     </nav>
+
+    <!-- Button to open navigation bar is only shown on smaller devices  -->
+    <button 
+        onclick={togglePanel}
+        class="
+            block lg:hidden
+            hover:bg-background-100 
+            rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
+            hover:cursor-pointer
+        "
+    >
+        <MenuIcon/>
+    </button>
+</header>
+
+<!-- Navigation bar are only shown on smaller devices  -->
+{#if isPanelOpen == true}
+    <nav 
+        transition:slide={{ duration: 400, easing: quintOut, axis: 'x' }}
+        class="
+            fixed lg:hidden 
+            flex flex-col justify-between items-end
+            bg-secondary 
+            h-full right-0 top-0 bottom-0 z-30 p-outer
+            font-momo uppercase font-bold
+        "
+    >   
+        <!-- Button that toggles the panel -->
+        <button 
+            onclick={togglePanel}
+            class="
+                hover:bg-foreground/10 
+                rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
+                hover:cursor-pointer
+            "
+        >
+            <MenuIcon/>
+        </button>
+        
+        <!-- List of pages that you can navigate to -->
+        <div class="
+            flex flex-col flex-end 
+            text-end
+        ">
+            {#each Object.entries(navItems) as [key, item]}
+                <a 
+                    href={item.link}
+                    onclick={togglePanel}
+                    class="
+                        hover:bg-foreground/10
+                        py-0.5 my-0.5 -mr-2 px-2 rounded-full 
+                    "
+                > 
+                    {item.name} 
+                </a>
+            {/each}
+        </div>
+    </nav>
 {/if}
-
-

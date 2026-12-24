@@ -15,9 +15,13 @@
 
 	<body 
         data-sveltekit-preload-data="hover" 
-        class="flex flex-1 flex-row min-h-screen"
+        class="
+            flex flex-1 flex-row 
+            min-h-screen  
+            text-foreground
+        "
     >
-        <main style="display: contents">
+        <main class="bg-red-600" style="display: contents">
 	    	%sveltekit.body%
         </main>
 	</body>

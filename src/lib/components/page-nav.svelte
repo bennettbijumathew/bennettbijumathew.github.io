@@ -1,9 +1,9 @@
 <script lang="ts">
-    import { ArrowRight, CornerDownRight, Menu, MenuIcon } from "@lucide/svelte";
-	import { fade, fly, slide } from 'svelte/transition';
-	import { page } from '$app/state';
+    import { MenuIcon } from "@lucide/svelte";
+	import { slide } from 'svelte/transition';
     import { resolve } from '$app/paths';
     import { quintOut } from "svelte/easing";
+    import { page } from "$app/state";
 
     // Controls the state of the navigation panel being open / closed.
     let isPanelOpen = $state(false)
@@ -84,8 +84,14 @@
             <a 
                 href={item.link}
                 onclick={togglePanel}
+                class="flex flex-col items-center"
             > 
                 {item.name} 
+
+                <div class="
+                    {item.link == page.url.pathname ? 'bg-secondary': 'bg-transperant'}
+                    size-1.5 rounded-full
+                "> </div>
             </a>
         {/each}
     </nav>
@@ -142,7 +148,6 @@
                     {item.name} 
                 </a>
             {/each}
-            
         </div>
     </nav>
 {/if}

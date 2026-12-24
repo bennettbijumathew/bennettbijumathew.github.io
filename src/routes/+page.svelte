@@ -15,50 +15,53 @@
         easing: linear
     });
 
-    function toggleDoor(): void {
-        isOpen = !isOpen;
+    function openDoor(): void {
+        doorCoords.set([195, 81.25, 195, 123.75]);
+        gap.set({x: 185, width: 10})
+    }
 
-        // Half-hexagon shape inside the frame (or change x=195 to x=125 to swing inward)
-        if (isOpen) {
-            doorCoords.set([195, 81.25, 195, 123.75]);
-            gap.set({x: 185, width: 10})
-        } 
-        // Closed full rectangle
-        else {
-            doorCoords.set([195, 60, 195, 145]);
-            gap.set({x: 195, width: 0})
-        }
+    function closeDoor(): void {
+        doorCoords.set([195, 60, 195, 145]);
+        gap.set({x: 195, width: 0})
     }
 </script>
 
 <div class="
-    flex flex-col flex-1
-     bg-background p-outer
+    flex flex-col sm:flex-col flex-1 
+    pt-header sm:pt-0
+    bg-background
 ">
-    <div class="flex flex-col justify-center flex-1">
+    <div class="flex flex-col justify-center flex-1 p-outer">
         <h1 class="font-instrument text-3xl"> bennett biju mathew </h1>
-        <p class="font-instrument w-100"> Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966 </p>
+        <p class="
+            font-instrument 
+            sm:w-60 lg:w-90
+        "> 
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966 
+        </p>
     </div>
-        
-    <button
-        type="button"
-        on:click={toggleDoor}
-        aria-pressed={isOpen}
-        aria-label="Toggle door"
-        class="absolute bottom-0 right-0 cursor-pointer bg-transparent border-0 p-0 focus:outline-none"
+    
+    <!-- This is a silhouette of a pathway and a door. On hover of the door, the door opens and links to the contacts page. -->
+    <svg
+        viewBox="0 0 250 200"
+        xmlns="http://w3.org"
+        class="
+            max-h-auto sm:max-h-170
+            sm:absolute sm:bottom-0 sm:right-0
+        "
     >
-        <svg
-            width="250mm"
-            height="200mm"
-            viewBox="0 0 250 200"
-            xmlns="http://w3.org"
-        >
-            <!-- Perspective Floor -->
-            <path
-                d="M 4,200 150,145 195,145 245,200 Z"
-                class="fill-foreground"
-            />
+        <!-- Perspective Floor -->
+        <path
+            d="M 4,200 150,145 195,145 245,200 Z"
+            class="fill-foreground"
+        />
 
+        <a 
+            href="/contact"
+            aria-label="Link to contact page"
+            onmouseenter={openDoor}
+            onmouseleave={closeDoor}
+        >
             <!-- Doorway Frame / Interior -->
             <rect
                 x="150"
@@ -82,6 +85,6 @@
                 height="85"
                 class="fill-secondary"
             />
-        </svg>
-    </button>
+        </a>
+    </svg>
 </div>

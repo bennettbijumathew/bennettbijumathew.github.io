@@ -1,8 +1,9 @@
 <script lang="ts">
-    import { ArrowRight, CornerDownRight, Menu } from "@lucide/svelte";
+    import { ArrowRight, CornerDownRight, Menu, MenuIcon } from "@lucide/svelte";
 	import { fade, fly, slide } from 'svelte/transition';
 	import { page } from '$app/state';
     import { resolve } from '$app/paths';
+    import { quintOut } from "svelte/easing";
 
     // Controls the state of the navigation panel being open / closed.
     let isPanelOpen = $state(false)
@@ -62,9 +63,9 @@
 
 <header class="
     fixed 
-    top-outer 
-    px-outer w-full 
-    flex justify-between
+    px-outer   
+    w-full h-header
+    flex justify-between items-center
 ">
     <a 
         href={resolve("/")}
@@ -72,18 +73,76 @@
     >
         Bennett Biju Mathew 
     </a>
-    
-    <nav class="flex flex-row gap-6 font-momo uppercase font-bold">
+
+    <!-- Links are only shown on large devices -->
+    <nav class="
+        hidden lg:flex flex-row items-center
+        gap-6 
+        font-momo uppercase font-bold
+    ">
         {#each navMenu as [key, item]}
             <a 
                 href={item.link}
                 onclick={togglePanel}
-                class="
-                  s 
-                "
             > 
                 {item.name} 
             </a>
         {/each}
     </nav>
+
+    <!-- Button to open navigation bar is only shown on smaller devices  -->
+    <button 
+        onclick={togglePanel}
+        class="
+            block lg:hidden
+            hover:bg-background-100 
+            rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
+            hover:cursor-pointer
+        "
+    >
+        <MenuIcon/>
+    </button>
 </header>
+
+<!-- Navigation bar are only shown on smaller devices  -->
+{#if isPanelOpen == true}
+    <nav 
+        transition:slide={{ duration: 400, easing: quintOut, axis: 'x' }}
+        class="
+            fixed lg:hidden 
+            flex flex-col justify-between items-end
+            bg-secondary 
+            h-full right-0 top-0 bottom-0 z-30 p-outer
+            font-momo uppercase font-bold
+        "
+    >
+        <button 
+            onclick={togglePanel}
+            class="
+                hover:bg-foreground/10 
+                rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
+                hover:cursor-pointer
+            "
+        >
+            <MenuIcon/>
+        </button>
+        
+        <div class="
+            flex flex-col flex-end text-end
+        ">
+            {#each navMenu as [key, item]}
+                <a 
+                    href={item.link}
+                    onclick={togglePanel}
+                    class="
+                        hover:bg-foreground/10
+                        py-0.5 my-0.5 -mr-2 px-2 rounded-full 
+                    "
+                > 
+                    {item.name} 
+                </a>
+            {/each}
+            
+        </div>
+    </nav>
+{/if}

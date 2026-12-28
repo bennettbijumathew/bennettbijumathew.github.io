@@ -27,10 +27,10 @@
 
 <div class="
     flex flex-col sm:flex-col flex-1 
-    pt-header sm:pt-0
+    p-8 lg:p-12
     bg-background
 ">
-    <div class="flex flex-col justify-center flex-1 p-outer">
+    <div class="flex flex-col justify-center flex-1">
         <h1 class="font-instrument text-3xl"> bennett biju mathew </h1>
         <p class="
             font-instrument 

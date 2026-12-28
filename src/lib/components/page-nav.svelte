@@ -23,8 +23,8 @@
 
 <header class="
     fixed 
-    px-outer
-    w-full h-header
+    p-8 lg:p-12
+    w-full
     flex justify-between items-center
 ">
     <!-- Title / Home Page Link -->
@@ -89,7 +89,7 @@
             fixed lg:hidden 
             flex flex-col justify-between items-end
             bg-secondary 
-            h-full right-0 top-0 bottom-0 z-30 p-outer
+            h-full right-0 top-0 bottom-0 z-30 p-8 lg:p-12
             font-momo uppercase font-bold
         "
     >   

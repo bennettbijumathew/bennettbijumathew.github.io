@@ -1,17 +1,11 @@
 <script lang="ts">
     import { MenuIcon } from "@lucide/svelte";
-	import { slide } from 'svelte/transition';
+	import { fade, fly } from 'svelte/transition';
     import { resolve } from '$app/paths';
-    import { quintOut } from "svelte/easing";
+    import { cubicInOut } from "svelte/easing";
     import { page } from "$app/state";
     import { navItems } from "$lib/shared/navigation-menu";
-
-    // Controls the state of the navigation panel being open / closed.
-    let isPanelOpen = $state(false)
-
-    function togglePanel() {
-        isPanelOpen = !isPanelOpen
-    }
+    import { navPanel } from "$lib/components/navigation/store.svelte";
 
     const homeMenu = [
         navItems["skills"],
@@ -22,9 +16,7 @@
 </script>
 
 <header class="
-    fixed 
-    px-outer
-    w-full h-header
+    m-8 lg:m-12 mb-0 lg:mb-0
     flex justify-between items-center
 ">
     <!-- Title / Home Page Link -->
@@ -53,7 +45,7 @@
         {#each homeMenu as item}
             <a 
                 href={item.link}
-                onclick={togglePanel}
+                onclick={navPanel.toggle}
                 class="flex flex-col items-center"
             > 
                 {item.name} 
@@ -69,7 +61,7 @@
 
     <!-- Button to open navigation bar is only shown on smaller devices  -->
     <button 
-        onclick={togglePanel}
+        onclick={() => navPanel.toggle()}
         class="
             block lg:hidden
             hover:bg-background-100 
@@ -82,20 +74,32 @@
 </header>
 
 <!-- Navigation bar are only shown on smaller devices  -->
-{#if isPanelOpen == true}
+{#if navPanel.open == true}
+    <button 
+        onclick={() => navPanel.toggle()}
+        transition:fade={{ duration: 400, easing: cubicInOut }}
+        class="
+            size-full absolute
+            z-30
+            bg-foreground/20
+        "
+        aria-label="Button to close the navigiation bar"
+    >
+    </button>
+
     <nav 
-        transition:slide={{ duration: 400, easing: quintOut, axis: 'x' }}
+        transition:fly={{ duration: 300, x: '100%', }}
         class="
             fixed lg:hidden 
             flex flex-col justify-between items-end
             bg-secondary 
-            h-full right-0 top-0 bottom-0 z-30 p-outer
+            h-full right-0 top-0 bottom-0 z-40 p-8 lg:p-12
             font-momo uppercase font-bold
         "
     >   
         <!-- Button that toggles the panel -->
         <button 
-            onclick={togglePanel}
+            onclick={() => navPanel.toggle()}
             class="
                 hover:bg-foreground/10 
                 rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
@@ -113,7 +117,7 @@
             {#each Object.entries(navItems) as [key, item]}
                 <a 
                     href={item.link}
-                    onclick={togglePanel}
+                    onclick={navPanel.toggle}
                     class="
                         hover:bg-foreground/10
                         py-0.5 my-0.5 -mr-2 px-2 rounded-full 

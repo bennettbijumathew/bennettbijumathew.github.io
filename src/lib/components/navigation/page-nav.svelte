@@ -5,13 +5,7 @@
     import { cubicInOut } from "svelte/easing";
     import { page } from "$app/state";
     import { navItems } from "$lib/shared/navigation-menu";
-
-    // Controls the state of the navigation panel being open / closed.
-    let isPanelOpen = $state(false)
-
-    function togglePanel() {
-        isPanelOpen = !isPanelOpen
-    }
+    import { navPanel } from "$lib/components/navigation/store.svelte";
 
     const homeMenu = [
         navItems["skills"],
@@ -51,7 +45,7 @@
         {#each homeMenu as item}
             <a 
                 href={item.link}
-                onclick={togglePanel}
+                onclick={navPanel.toggle}
                 class="flex flex-col items-center"
             > 
                 {item.name} 
@@ -67,7 +61,7 @@
 
     <!-- Button to open navigation bar is only shown on smaller devices  -->
     <button 
-        onclick={togglePanel}
+        onclick={() => navPanel.toggle()}
         class="
             block lg:hidden
             hover:bg-background-100 
@@ -80,9 +74,9 @@
 </header>
 
 <!-- Navigation bar are only shown on smaller devices  -->
-{#if isPanelOpen == true}
+{#if navPanel.open == true}
     <button 
-        onclick={togglePanel}
+        onclick={() => navPanel.toggle()}
         transition:fade={{ duration: 400, easing: cubicInOut }}
         class="
             size-full absolute
@@ -105,7 +99,7 @@
     >   
         <!-- Button that toggles the panel -->
         <button 
-            onclick={togglePanel}
+            onclick={() => navPanel.toggle()}
             class="
                 hover:bg-foreground/10 
                 rounded-full -mr-2.5 p-2.5 sm:-mr-2 sm:p-2 
@@ -123,7 +117,7 @@
             {#each Object.entries(navItems) as [key, item]}
                 <a 
                     href={item.link}
-                    onclick={togglePanel}
+                    onclick={navPanel.toggle}
                     class="
                         hover:bg-foreground/10
                         py-0.5 my-0.5 -mr-2 px-2 rounded-full 

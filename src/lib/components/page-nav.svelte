@@ -1,8 +1,8 @@
 <script lang="ts">
     import { MenuIcon } from "@lucide/svelte";
-	import { slide } from 'svelte/transition';
+	import { fade, fly } from 'svelte/transition';
     import { resolve } from '$app/paths';
-    import { quintOut } from "svelte/easing";
+    import { cubicInOut } from "svelte/easing";
     import { page } from "$app/state";
     import { navItems } from "$lib/shared/navigation-menu";
 
@@ -81,13 +81,25 @@
 
 <!-- Navigation bar are only shown on smaller devices  -->
 {#if isPanelOpen == true}
+    <button 
+        onclick={togglePanel}
+        transition:fade={{ duration: 400, easing: cubicInOut }}
+        class="
+            size-full absolute
+            z-30
+            bg-foreground/20
+        "
+        aria-label="Button to close the navigiation bar"
+    >
+    </button>
+
     <nav 
-        transition:slide={{ duration: 400, easing: quintOut, axis: 'x' }}
+        transition:fly={{ duration: 300, x: '100%', }}
         class="
             fixed lg:hidden 
             flex flex-col justify-between items-end
             bg-secondary 
-            h-full right-0 top-0 bottom-0 z-30 p-8 lg:p-12
+            h-full right-0 top-0 bottom-0 z-40 p-8 lg:p-12
             font-momo uppercase font-bold
         "
     >   

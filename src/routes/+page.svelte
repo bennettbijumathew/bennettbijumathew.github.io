@@ -26,30 +26,30 @@
 </script>
 
 <div class="
-    flex flex-col sm:flex-col flex-1 
     p-8 lg:p-12
-    bg-background
+    flex flex-1
+    flex-col sm:flex-row
 ">
     <div class="flex flex-col justify-center flex-1">
         <h1 class="font-instrument text-3xl"> bennett biju mathew </h1>
         <p class="
-            font-instrument 
-            sm:w-60 lg:w-90
+            font-instrument
+            w-auto sm:w-90
         "> 
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966 
         </p>
     </div>
-    
-    <!-- This is a silhouette of a pathway and a door. On hover of the door, the door opens and links to the contacts page. -->
+
+    <!-- pinned to the bottom-right corner instead of sharing flex space -->
     <svg
         viewBox="0 0 250 200"
-        xmlns="http://w3.org"
+        xmlns="http://www.w3.org/2000/svg"
         class="
-            max-h-auto sm:max-h-170
-            sm:absolute sm:bottom-0 sm:right-0
+            -m-8 sm:m-0
+            relative sm:absolute sm:bottom-0 sm:right-0 
+            w-auto sm:w-150 lg:w-160
         "
     >
-        <!-- Perspective Floor -->
         <path
             d="M 4,200 150,145 195,145 245,200 Z"
             class="fill-foreground"
@@ -61,22 +61,13 @@
             onmouseenter={openDoor}
             onmouseleave={closeDoor}
         >
-            <!-- Doorway Frame / Interior -->
-            <rect
-                x="150"
-                y="60"
-                width="45"
-                height="85"
-                class="fill-secondary"
-            />
+            <rect x="150" y="60" width="45" height="85" class="fill-secondary" />
 
-            <!-- Animated Door Panel -->
             <polygon
                 points="150,60 {doorCoords.current} 150,145"
                 class="fill-foreground"
             />
 
-            <!-- Right Side Door Gap -->
             <rect
                 x={gap.current.x}
                 y="60"

@@ -8,5 +8,11 @@
 
 <svelte:head><link rel="icon" href={favicon} /></svelte:head>
 
-<PageNav/>
-{@render children()}
+<div class="
+    flex flex-col flex-1
+    bg-background
+">
+    <PageNav/>
+    
+    {@render children()}
+</div>

@@ -22,9 +22,7 @@
 </script>
 
 <header class="
-    fixed 
-    p-8 lg:p-12
-    w-full
+    m-8 lg:m-12 mb-0 lg:mb-0
     flex justify-between items-center
 ">
     <!-- Title / Home Page Link -->

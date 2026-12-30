@@ -96,6 +96,31 @@
             font-momo
         ">
             <label 
+                for="title" 
+                class="font-bold text-xs"
+            > 
+                TITLE
+            </label>
+
+            <input 
+                id="title" 
+                type="text"
+                placeholder="Please enter a title for your message..."
+                class="
+                    border-b hover:border-secondary-100 focus:border-secondary focus:outline-0
+                    transition-colors
+                    py-0.5
+                "
+                required
+            />
+        </div>
+
+        <!-- Input to enter the user's email -->
+        <div class="
+            flex flex-col w-full 
+            font-momo
+        ">
+            <label 
                 for="email" 
                 class="font-bold text-xs"
             > 
@@ -147,6 +172,7 @@
                 border 
                 hover:bg-background-100 transition-colors
                 hover:cursor-pointer
+                w-full sm:w-50 lg:w-30
             "
         >
             SUBMIT

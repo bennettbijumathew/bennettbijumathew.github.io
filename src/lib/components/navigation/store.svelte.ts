@@ -3,9 +3,7 @@ class NavigationStore {
     open: boolean = $state(false)
 
     toggle() {
-        console.log("asd", this.open)
         this.open = !this.open
-        console.log("asd", this.open)
     }
 }
 

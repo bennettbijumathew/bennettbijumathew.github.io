@@ -4,8 +4,8 @@
     import { resolve } from '$app/paths';
     import { cubicInOut } from "svelte/easing";
     import { page } from "$app/state";
-    import { navItems } from "$lib/shared/navigation-menu";
-    import { navPanel } from "$lib/components/navigation/store.svelte";
+    import { navItems } from "#lib/shared/navigation-menu";
+    import { navPanel } from "#lib/components/navigation/store.svelte";
 
     const homeMenu = [
         navItems["skills"],
